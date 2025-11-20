@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPOS Swalayan - Backend Brief (Laravel)</title>
+    <!-- Penggunaan Tailwind CSS untuk styling dasar yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+
+        /* Font Pilihan: Cormorant Garamond atau Times New Roman untuk kesan tua/resmi */
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #f7f3e8; /* Warna kertas tua */
+            color: #3e2723; /* Warna tinta gelap/sephia */
+            line-height: 1.6;
+            /* Tambahkan padding atas untuk mengakomodasi fixed navbar */
+            padding-top: 70px; 
+        }
+
+        /* Styling untuk Navbar di luar kertas dokumen */
+        .top-navbar {
+            background-color: #5d4037; /* Cokelat tua, seperti bingkai kayu */
+            color: #fffdf9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: flex-start; /* Geser tombol ke kiri */
+            align-items: center;
+            height: 60px;
+            font-family: 'Playfair Display', serif;
+            padding: 0 40px;
+        }
+        
+        .nav-link {
+            padding: 8px 15px;
+            margin-right: 25px;
+            background-color: #795548;
+            border: 2px solid #fffdf9;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: background-color 0.3s, color 0.3s;
+            text-decoration: none;
+            color: #fffdf9;
+        }
+
+        .nav-link:hover {
+            background-color: #a1887f; /* Sedikit lebih muda saat hover */
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .document-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 50px 70px;
+            background: #fffdf9;
+            border: 4px solid #a1887f; /* Border luar yang tebal */
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2); /* Bayangan untuk kesan tebal */
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        /* Efek Watermark/Cap Resmi */
+        .document-container::before {
+            content: "LARAVEL API";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            color: rgba(161, 136, 127, 0.1); /* Warna sangat pudar */
+            pointer-events: none;
+            z-index: 0;
+            font-weight: 700;
+        }
+
+        /* Judul Gaya Surat Resmi */
+        h1.title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid #3e2723;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            color: #5d4037;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 20px;
+            color: #795548;
+        }
+
+        .section-content {
+            padding-left: 20px;
+            margin-top: 10px;
+            border-left: 3px solid #bcaaa4; /* Garis vertikal di samping konten */
+        }
+
+        ul {
+            list-style-type: '— '; /* List style ala bullet point surat */
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .header-top {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-top p {
+            font-size: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .bordered-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .bordered-table th, .bordered-table td {
+            border: 1px solid #795548;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .bordered-table th {
+            background-color: #f0e6d6;
+            font-weight: 700;
+        }
+
+        /* Penanda Tangan di akhir dokumen */
+        .signature-block {
+            margin-top: 60px;
+            text-align: right;
+            padding-top: 20px;
+            border-top: 1px dashed #795548;
+        }
+
+        .signature-block p {
+            margin-top: 50px;
+            font-style: italic;
+        }
+        
+        /* Preformatted Code/Endpoint Block */
+        pre {
+            background: #f0e6d6; 
+            padding: 15px; 
+            border: 1px dashed #795548; 
+            font-family: monospace; 
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+<!-- FIXED NAVIGATION BAR -->
+<nav class="top-navbar fixed top-0 left-0 right-0 z-50">
+    <!-- Menggunakan placeholder index.html sesuai permintaan -->
+    <a href="index.html" class="nav-link">← KEMBALI KE INDEX PROYEK</a>
+    <span class="text-white font-bold text-lg">DOKUMEN DETAIL BACKEND LARAVEL</span>
+</nav>
+<!-- END OF NAVIGATION BAR -->
+
+<div class="document-container">
+    <div class="header-top">
+        <p><strong>REPUBLIK INDONESIA</strong></p>
+        <p>KEMENTERIAN TEKNOLOGI INFORMASI DAN DIGITALISASI</p>
+        <p><em>(Dokumen Konsep Sistem Inti, Sangat Rahasia)</em></p>
+    </div>
+
+    <h1 class="title">PROJECT BRIEF BACKEND</h1>
+    <h1 class="title">SISTEM KASIR SWALAYAN (LARAVEL)</h1>
+
+    <div class="mt-8 relative z-10">
+
+        <!-- 1. Judul Project Backend -->
+        <h2 class="text-xl">1. JUDUL PROYEK BACKEND</h2>
+        <div class="section-content">
+            <p class="font-bold text-lg">SmartPOS Backend — Laravel-based Retail Management System</p>
+        </div>
+
+        <!-- 2. Tujuan Backend -->
+        <h2 class="text-xl">2. TUJUAN BACKEND</h2>
+        <div class="section-content">
+            <p>Backend berfungsi sebagai sistem inti untuk:</p>
+            <ul>
+                <li>Mengelola produk, stok, harga, dan barcode secara terpusat.</li>
+                <li>Menyimpan seluruh data transaksi kasir secara aman.</li>
+                <li>Mengelola otentikasi dan hak akses (user Admin & Kasir).</li>
+                <li>Menyediakan laporan penjualan harian, bulanan, dan produk terlaris.</li>
+                <li>Menyediakan REST API yang stabil, cepat, dan terautentikasi untuk aplikasi Flutter.</li>
+            </ul>
+        </div>
+
+        <!-- 3. Teknologi Backend -->
+        <h2 class="text-xl">3. TEKNOLOGI BACKEND</h2>
+        <div class="section-content">
+            <table class="bordered-table">
+                <thead>
+                    <tr><th>Komponen</th><th>Detail</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Framework</td><td>Laravel 11</td></tr>
+                    <tr><td>Database</td><td>MySQL 8 / MariaDB</td></tr>
+                    <tr><td>Authentication</td><td>Laravel Sanctum (Token-based)</td></tr>
+                    <tr><td>API Format</td><td>JSON REST API</td></tr>
+                    <tr><td>Cache (Opsional)</td><td>Redis</td></tr>
+                    <tr><td>Storage</td><td>Laravel Storage (Untuk struk PDF/laporan)</td></tr>
+                    <tr><td>Testing</td><td>PHPUnit / Pest</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 4. Role & Permissions -->
+        <h2 class="text-xl">4. ROLE DAN HAK AKSES</h2>
+        <div class="section-content">
+            <h3>Role System: Admin</h3>
+            <ul>
+                <li><strong>Hak Akses Penuh:</strong> CRUD produk, CRUD kategori, CRUD user.</li>
+                <li><strong>Keuangan:</strong> Melihat dan mengunduh laporan penjualan.</li>
+                <li><strong>Aksi Khusus:</strong> Void transaksi (memerlukan fitur khusus).</li>
+            </ul>
+            <h3>Role System: Kasir</h3>
+            <ul>
+                <li><strong>Operasional:</strong> Melakukan transaksi jual (POS).</li>
+                <li><strong>Input:</strong> Scan barcode dan input manual barang.</li>
+                <li><strong>Pembatasan:</strong> Tidak boleh mengedit stok, harga, atau data produk.</li>
+            </ul>
+        </div>
+
+        <!-- 5. Desain Database (Final & Optimal) -->
+        <h2 class="text-xl">5. DESAIN DATABASE (ERD)</h2>
+        <div class="section-content">
+            
+            <h3 class="text-lg">Tabel 1: users</h3>
+            <table class="bordered-table">
+                <thead>
+                    <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>id</code></td><td>PK</td><td></td></tr>
+                    <tr><td><code>name</code></td><td>varchar</td><td></td></tr>
+                    <tr><td><code>username</code></td><td>varchar</td><td>Unique</td></tr>
+                    <tr><td><code>password</code></td><td>varchar</td><td>Hashed</td></tr>
+                    <tr><td><code>role</code></td><td>enum</td><td>(admin, kasir)</td></tr>
+                    <tr><td><code>created_at</code></td><td>datetime</td><td></td></tr>
+                    <tr><td><code>updated_at</code></td><td>datetime</td><td></td></tr>
+                </tbody>
+            </table>
+
+            <h3 class="text-lg">Tabel 3: products</h3>
+            <table class="bordered-table">
+                <thead>
+                    <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>id</code></td><td>PK</td><td></td></tr>
+                    <tr><td><code>barcode</code></td><td>varchar</td><td>Unique</td></tr>
+                    <tr><td><code>name</code></td><td>varchar</td><td></td></tr>
+                    <tr><td><code>category_id</code></td><td>FK</td><td>categories.id</td></tr>
+                    <tr><td><code>purchase_price</code></td><td>double</td><td>HPP (Cost of Goods Sold)</td></tr>
+                    <tr><td><code>selling_price</code></td><td>double</td><td>Harga Jual</td></tr>
+                    <tr><td><code>stock</code></td><td>int</td><td>Current Stock Quantity</td></tr>
+                    <tr><td><code>created_at</code></td><td>datetime</td><td></td></tr>
+                    <tr><td><code>updated_at</code></td><td>datetime</td><td></td></tr>
+                </tbody>
+            </table>
+            
+            <h3 class="text-lg">Tabel 4: transactions</h3>
+            <table class="bordered-table">
+                <thead>
+                    <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>id</code></td><td>PK</td><td></td></tr>
+                    <tr><td><code>invoice</code></td><td>varchar</td><td>Unique, ex: INV-2025-0001</td></tr>
+                    <tr><td><code>cashier_id</code></td><td>FK</td><td>users.id</td></tr>
+                    <tr><td><code>total_amount</code></td><td>double</td><td>Total harga barang</td></tr>
+                    <tr><td><code>payment_method</code></td><td>enum</td><td>(cash, qris, debit)</td></tr>
+                    <tr><td><code>paid_amount</code></td><td>double</td><td>Uang yang diterima</td></tr>
+                    <tr><td><code>change_amount</code></td><td>double</td><td>Kembalian</td></tr>
+                    <tr><td><code>created_at</code></td><td>datetime</td><td></td></tr>
+                    <tr><td><code>updated_at</code></td><td>datetime</td><td></td></tr>
+                </tbody>
+            </table>
+
+            <h3 class="text-lg">Tabel 5: transaction_items</h3>
+            <table class="bordered-table">
+                <thead>
+                    <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>id</code></td><td>PK</td><td></td></tr>
+                    <tr><td><code>transaction_id</code></td><td>FK</td><td>transactions.id</td></tr>
+                    <tr><td><code>product_id</code></td><td>FK</td><td>products.id</td></tr>
+                    <tr><td><code>qty</code></td><td>int</td><td>Kuantitas</td></tr>
+                    <tr><td><code>price</code></td><td>double</td><td>Harga Jual saat transaksi</td></tr>
+                    <tr><td><code>subtotal</code></td><td>double</td><td>qty * price</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 6. Fitur Backend (Super Detail) -->
+        <h2 class="text-xl">6. FITUR BACKEND DETAIL</h2>
+        <div class="section-content">
+            <h3>A. Authentication</h3>
+            <pre>
+<strong>POST /api/login</strong>
+Behavior: Login dengan username/password, kembalikan token Sanctum. Token harus mengandung informasi role.
+<strong>POST /api/logout</strong>
+Behavior: Hapus token Sanctum saat ini.</pre>
+
+            <h3>B. Master Produk (Admin Only)</h3>
+            <pre>
+<strong>GET    /api/products</strong>       : Daftar produk (dengan filter/pagination)
+<strong>POST   /api/products</strong>       : Tambah produk (Create)
+<strong>GET    /api/products/{id}</strong>  : Detail produk
+<strong>PUT    /api/products/{id}</strong>  : Edit produk (Update)
+<strong>DELETE /api/products/{id}</strong>: Hapus produk (Delete)</pre>
+
+            <h3 class="text-lg">Endpoint Scan Barcode (Open to Kasir)</h3>
+            <pre>
+<strong>GET /api/products/barcode/{barcode}</strong>
+Return Sukses:
+{
+  "id": 10,
+  "barcode": "89999912312",
+  "name": "Indomie Ayam Bawang",
+  "selling_price": 2400,
+  "stock": 80
+}
+Return Gagal (Logika Bisnis):
+{
+  "message": "Produk tidak ditemukan",
+  "status": 404
+}</pre>
+
+            <h3>C. Modul Transaksi (Kasir)</h3>
+            <pre>
+<strong>POST /api/transactions</strong>
+Payload Contoh:
+{
+  "payment_method": "cash",
+  "paid_amount": 50000,
+  "items": [
+    {
+      "product_id": 1,
+      "qty": 2
+    },
+    {
+      "product_id": 4,
+      "qty": 1
+    }
+  ]
+}
+
+Response (Sukses):
+{
+  "message": "Transaksi berhasil",
+  "invoice_number": "INV-20251120-0001",
+  "total_amount": 48000.00,
+  "paid_amount": 50000.00,
+  "change_amount": 2000.00,
+  "transaction_details": [ ... ]
+}
+
+<strong>GET /api/transactions</strong>      : Daftar transaksi (Kasir/Admin)
+<strong>GET /api/transactions/{id}</strong> : Detail transaksi
+</pre>
+
+            <h3>D. Laporan (Admin Only)</h3>
+            <pre>
+<strong>GET /api/reports/daily</strong>
+<strong>GET /api/reports/monthly</strong>
+<strong>GET /api/reports/by-date?start=...&end=...</strong>
+</pre>
+            <p>Data Laporan yang Wajib Dimuat: total penjualan (gross revenue), total transaksi, total produk terjual (unit), dan daftar produk terlaris.</p>
+        </div>
+
+        <!-- 7. Detail Logika Bisnis -->
+        <h2 class="text-xl">7. LOGIKA BISNIS KRUSIAL</h2>
+        <div class="section-content">
+            <ul>
+                <li><strong>Aturan Harga:</strong> <code>selling_price</code> harus selalu lebih besar atau sama dengan <code>purchase_price</code> (HPP).</li>
+                <li><strong>Aturan Stok:</strong>
+                    <ul>
+                        <li>Saat transaksi berhasil, stok produk yang bersangkutan **wajib** berkurang secara otomatis.</li>
+                        <li>Jika stok yang tersedia ($P_{stock}$) kurang dari kuantitas yang diminta ($Q_{req}$), sistem **wajib** menolak transaksi dan mengembalikan pesan error.</li>
+                    </ul>
+                </li>
+                <li><strong>Aturan Invoice Generator:</strong> Nomor invoice harus di-generate secara otomatis dengan format: <code>INV-YYYYMMDD-0001</code> (menggunakan nomor urut harian).</li>
+                <li><strong>Aturan Pembayaran:</strong> <code>paid_amount</code> harus $\ge$ <code>total_amount</code> (kecuali metode QRIS/Debit). <code>change_amount</code> dihitung dari <code>paid_amount - total_amount</code>.</li>
+            </ul>
+        </div>
+
+        <!-- 8. Struktur Direktori Backend -->
+        <h2 class="text-xl">8. STRUKTUR DIREKTORI LARAVEL</h2>
+        <div class="section-content">
+            <pre>
+app/
+  Http/
+    Controllers/
+      AuthController.php
+      ProductController.php
+      TransactionController.php (Mengandung Checkout Logic)
+      ReportController.php
+    Middleware/
+      RoleMiddleware.php (Untuk membatasi akses Admin/Kasir)
+  Models/
+      User.php
+      Product.php
+      Category.php
+      Transaction.php
+      TransactionItem.php
+  Services/
+      TransactionService.php (Untuk Logika Kompleks: Generate Invoice, Update Stok)
+routes/
+  api.php
+database/
+  migrations/
+  seeders/ (Wajib memiliki user Admin default)
+</pre>
+        </div>
+
+        <!-- 9. Dokumentasi API (Format Postman) -->
+        <h2 class="text-xl">9. DOKUMENTASI API</h2>
+        <div class="section-content">
+            <p>Dokumentasi Postman wajib mencakup: Contoh Request, Contoh Response (sukses dan gagal), Aturan autentikasi yang berlaku, dan Pembatasan Role di setiap endpoint.</p>
+        </div>
+
+        <!-- 10. Deployment -->
+        <h2 class="text-xl">10. DEPLOYMENT & OPTIMASI</h2>
+        <div class="section-content">
+            <ul>
+                <li><strong>Environment:</strong> VPS atau Laravel Forge.</li>
+                <li><strong>PHP Version:</strong> Minimal 8.2+.</li>
+                <li><strong>Optimasi Wajib:</strong> Menggunakan perintah <code>php artisan optimize</code>, <code>config:cache</code>, dan <code>route:cache</code> saat deployment.</li>
+            </ul>
+        </div>
+        
+        <!-- 11. Security -->
+        <h2 class="text-xl">11. KEAMANAN (SECURITY)</h2>
+        <div class="section-content">
+            <ul>
+                <li>Password disimpan dalam bentuk hash (bcrypt).</li>
+                <li>Validasi data input yang ketat di setiap endpoint.</li>
+                <li>Penerapan Rate Limiting untuk endpoint <code>/api/login</code> untuk mencegah *brute-force attack*.</li>
+                <li>Token Sanctum wajib dikirim melalui HTTP Header <code>Authorization: Bearer <token></code>.</li>
+            </ul>
+        </div>
+        
+        <!-- 12. Backup -->
+        <h2 class="text-xl">12. BACKUP DATA</h2>
+        <div class="section-content">
+            <ul>
+                <li>Auto daily backup database ke layanan penyimpanan eksternal.</li>
+                <li>Penyediaan fitur export data laporan bulanan.</li>
+            </ul>
+        </div>
+
+        <!-- 13. Testing Backend -->
+        <h2 class="text-xl">13. PENGUJIAN (TESTING)</h2>
+        <div class="section-content">
+            <p>Jenis testing yang wajib diimplementasikan:</p>
+            <ul>
+                <li><strong>Auth Test:</strong> Memastikan login/logout bekerja sesuai role.</li>
+                <li><strong>Barcode Lookup Test:</strong> Kecepatan respons dan keakuratan data saat mencari produk dengan barcode.</li>
+                <li><strong>Transaction Test:</strong> Memastikan transaksi tersimpan, invoice ter-generate, dan **stok berkurang** secara atomik.</li>
+                <li><strong>Report Test:</strong> Memastikan perhitungan laporan harian/bulanan akurat.</li>
+            </ul>
+        </div>
+        
+        <!-- 14. Future Enhancements -->
+        <h2 class="text-xl">14. PENGEMBANGAN MASA DEPAN</h2>
+        <div class="section-content">
+            <ul>
+                <li>Integrasi thermal printer (print fisik).</li>
+                <li>Integrasi QRIS *realtime* via Payment Gateway API.</li>
+                <li>Sistem notifikasi stok minimum (restock alert).</li>
+                <li>Dukungan multi-outlet toko (multi-tenancy).</li>
+            </ul>
+        </div>
+
+        <!-- Penutup Resmi -->
+        <div class="signature-block">
+            <p>Disusun di: Jakarta</p>
+            <p>Pada Tanggal: 20 November 2025</p>
+            <br>
+            <p>Yang Menyetujui Konsep, <br><strong>Kepala Bidang Digitalisasi Proyek</strong></p>
+            <p class="mt-20">----------------------------------</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

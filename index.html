@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPOS Swalayan - Dokumen Final Project Brief</title>
+    <!-- Penggunaan Tailwind CSS untuk styling dasar yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+
+        /* Font Pilihan: Cormorant Garamond atau Times New Roman untuk kesan tua/resmi */
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #f7f3e8; /* Warna kertas tua */
+            color: #3e2723; /* Warna tinta gelap/sephia */
+            line-height: 1.6;
+            /* Tambahkan padding atas untuk mengakomodasi fixed navbar */
+            padding-top: 70px; 
+        }
+
+        /* Styling untuk Navbar di luar kertas dokumen */
+        .top-navbar {
+            background-color: #5d4037; /* Cokelat tua, seperti bingkai kayu */
+            color: #fffdf9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .nav-link {
+            padding: 10px 20px;
+            margin: 0 15px;
+            border: 2px solid #fffdf9;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: #795548; /* Sedikit lebih muda saat hover */
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .document-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 50px 70px;
+            background: #fffdf9;
+            border: 4px solid #a1887f; /* Border luar yang tebal */
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2); /* Bayangan untuk kesan tebal */
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        /* Efek Watermark/Cap Resmi */
+        .document-container::before {
+            content: "SMARTPOS";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-family: 'Playfair Display', serif;
+            font-size: 10rem;
+            color: rgba(161, 136, 127, 0.1); /* Warna sangat pudar */
+            pointer-events: none;
+            z-index: 0;
+            font-weight: 700;
+        }
+
+        /* Judul Gaya Surat Resmi */
+        h1.title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid #3e2723;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            color: #5d4037;
+            text-transform: uppercase;
+        }
+
+        /* Tambahkan padding-top untuk anchor link agar tidak terpotong navbar */
+        h3.anchor-target {
+            padding-top: 80px; /* Lebih besar dari tinggi navbar */
+            margin-top: -50px; /* Kompensasi margin asli + padding */
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #795548;
+        }
+        
+        h3 {
+             font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 20px;
+            color: #795548;
+        }
+
+
+        .section-content {
+            padding-left: 20px;
+            margin-top: 10px;
+            border-left: 3px solid #bcaaa4; /* Garis vertikal di samping konten */
+        }
+
+        ul {
+            list-style-type: '— '; /* List style ala bullet point surat */
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .header-top {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-top p {
+            font-size: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .bordered-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .bordered-table th, .bordered-table td {
+            border: 1px solid #795548;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .bordered-table th {
+            background-color: #f0e6d6;
+            font-weight: 700;
+        }
+
+        /* Penanda Tangan di akhir dokumen */
+        .signature-block {
+            margin-top: 60px;
+            text-align: right;
+            padding-top: 20px;
+            border-top: 1px dashed #795548;
+        }
+
+        .signature-block p {
+            margin-top: 50px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<!-- FIXED NAVIGATION BAR -->
+<nav class="top-navbar fixed top-0 left-0 right-0 z-50">
+    <a href="backend.html" class="nav-link no-underline text-inherit">Fitur Backend (Laravel)</a>
+    <span class="text-white mx-4">|</span>
+    <a href="frontend.html" class="nav-link no-underline text-inherit">Fitur Frontend (Flutter)</a>
+</nav>
+<!-- END OF NAVIGATION BAR -->
+
+<div class="document-container">
+    <div class="header-top">
+        <p><strong>REPUBLIK INDONESIA</strong></p>
+        <p>KEMENTERIAN TEKNOLOGI INFORMASI DAN DIGITALISASI</p>
+        <p><em>(Draf Rahasia, Untuk Pengawasan Projek Final)</em></p>
+    </div>
+
+    <h1 class="title">DOKUMEN RINGKAS PROYEK AKHIR</h1>
+    <h1 class="title">SMARTPOS SWALAYAN</h1>
+
+    <div class="mt-8 relative z-10">
+
+        <!-- 1. Judul Proyek -->
+        <h2 class="text-xl">1. JUDUL PROYEK</h2>
+        <div class="section-content">
+            <p class="font-bold text-lg">SmartPOS Swalayan — Sistem Kasir Modern dengan Kamera Barcode Scanner</p>
+        </div>
+
+        <!-- 2. Deskripsi Singkat -->
+        <h2 class="text-xl">2. DESKRIPSI RINGKAS</h2>
+        <div class="section-content">
+            <p>SmartPOS Swalayan adalah aplikasi kasir yang dirancang untuk toko swalayan kecil hingga menengah. Sistem ini menyediakan layanan transaksi cepat, pengelolaan stok, pencatatan penjualan, dan pemindaian barcode produk menggunakan kamera HP, sehingga tidak memerlukan perangkat barcode scanner fisik. Aplikasi terdiri dari Backend API (Laravel) dan Frontend Mobile (Flutter).</p>
+        </div>
+
+        <!-- 3. Tujuan Proyek -->
+        <h2 class="text-xl">3. TUJUAN PROYEK</h2>
+        <div class="section-content">
+            <ul class="list-disc">
+                <li>Meningkatkan efisiensi transaksi kasir.</li>
+                <li>Menghilangkan ketergantungan hardware barcode scanner.</li>
+                <li>Mengurangi kesalahan manual input produk.</li>
+                <li>Mempercepat pelacakan stok dan pergerakan barang.</li>
+                <li>Menyediakan laporan penjualan yang jelas untuk pengambilan keputusan.</li>
+            </ul>
+        </div>
+
+        <!-- 4. Ruang Lingkup -->
+        <h2 class="text-xl">4. RUANG LINGKUP</h2>
+        <div class="section-content">
+            <h3 class="text-lg">Termasuk:</h3>
+            <ul>
+                <li>Backend REST API (Laravel)</li>
+                <li>Aplikasi kasir Flutter</li>
+                <li>Barcode scanner via kamera HP</li>
+                <li>Fallback barcode manual</li>
+                <li>CRUD produk, kategori, user</li>
+                <li>Manajemen stok</li>
+                <li>Transaksi penjualan</li>
+                <li>Laporan penjualan</li>
+                <li>Cetak struk</li>
+            </ul>
+            <h3 class="text-lg">Tidak Termasuk:</h3>
+            <ul>
+                <li>Pembayaran terintegrasi bank/QRIS API (hanya pencatatan metode bayar)</li>
+                <li>Fitur akuntansi lanjutan</li>
+                <li>Mesin kasir fisik</li>
+            </ul>
+        </div>
+
+        <!-- 5. Stakeholder -->
+        <h2 class="text-xl">5. STAKEHOLDER</h2>
+        <div class="section-content">
+            <ul>
+                <li><strong>Kasir:</strong> Melakukan transaksi dan mengoperasikan sistem POS.</li>
+                <li><strong>Admin:</strong> Mengelola data produk, kategori, dan stok.</li>
+                <li><strong>Manajer:</strong> Melihat laporan penjualan dan kinerja bisnis.</li>
+            </ul>
+        </div>
+
+        <!-- 6. Fitur Sistem -->
+        <h2 class="text-xl">6. FITUR UTAMA SISTEM</h2>
+        <div class="section-content">
+            <h3 id="fitur_backend" class="anchor-target">A. Fitur Backend (Laravel)</h3>
+            <ul>
+                <li><strong>Autentikasi (Sanctum Token):</strong> User: Admin, Kasir, Manager.</li>
+                <li><strong>Produk:</strong> CRUD Produk, Harga beli & jual, Barcode unik.</li>
+                <li><strong>Kategori:</strong> CRUD Kategori.</li>
+                <li><strong>Stok:</strong> Stok masuk, Stok keluar otomatis saat transaksi.</li>
+                <li><strong>Transaksi:</strong> Header transaksi, Detail item transaksi, Hitung total.</li>
+                <li><strong>Laporan:</strong> Harian, Mingguan, Bulanan, Produk terlaris.</li>
+                <li><strong>Barcode Search API:</strong> Cari produk berdasarkan nomor barcode.</li>
+                <li><strong>Struk:</strong> Endpoint cetak struk (PDF atau text).</li>
+            </ul>
+            <h3 id="fitur_frontend" class="anchor-target">B. Fitur Frontend (Flutter)</h3>
+            <ul>
+                <li><strong>Login & Dashboard Kasir:</strong> Total transaksi hari ini, Tombol navigasi.</li>
+                <li><strong>Scan Barcode Kamera:</strong> Menggunakan <code>mobile_scanner</code>, Autofocus, Flashlight toggle, Barcode &rarr; API &rarr; keranjang.</li>
+                <li><strong>Input Manual Barcode:</strong> Fallback jika kamera atau barcode bermasalah.</li>
+                <li><strong>Keranjang POS:</strong> Tambah otomatis, Qty + / –, Hapus item, Hitung total real-time.</li>
+                <li><strong>Pembayaran:</strong> Cash, QRIS, Debit.</li>
+                <li><strong>Checkout:</strong> Simpan transaksi, Tampilkan struk.</li>
+                <li><strong>Lain-lain:</strong> Profile & Logout.</li>
+            </ul>
+        </div>
+
+        <!-- 7. Kebutuhan Fungsional -->
+        <h2 class="text-xl">7. KEBUTUHAN FUNGSIONAL</h2>
+        <div class="section-content">
+            <h3>Backend:</h3>
+            <ul>
+                <li>Harus menerima request barcode & mengembalikan detail produk.</li>
+                <li>Menyimpan transaksi dan update stok otomatis.</li>
+                <li>Membatasi akses berdasarkan role (Admin, Kasir, Manager).</li>
+            </ul>
+            <h3>Frontend:</h3>
+            <ul>
+                <li>Mampu scanning kamera < 1 detik.</li>
+                <li>Menambahkan item ke keranjang secara otomatis.</li>
+                <li>Bisa bekerja walau internet sempat tidak stabil (cache token).</li>
+                <li>Pembayaran harus memvalidasi jumlah.</li>
+            </ul>
+        </div>
+
+        <!-- 8. Kebutuhan Non-Fungsional -->
+        <h2 class="text-xl">8. KEBUTUHAN NON-FUNGSIONAL</h2>
+        <div class="section-content">
+            <ul>
+                <li>Respon API < 300ms</li>
+                <li>Support 2000+ produk</li>
+                <li>Flutter minimal Android 7</li>
+                <li>Laravel dapat berjalan di hosting shared maupun VPS</li>
+                <li>Database MySQL/MariaDB</li>
+            </ul>
+        </div>
+
+        <!-- 9. User Flow -->
+        <h2 class="text-xl">9. SKEMA ALIRAN PENGGUNA (USER FLOW)</h2>
+        <div class="section-content">
+            <p><strong>Login</strong> &rarr; <strong>Dashboard</strong> &rarr; <strong>Mulai Transaksi</strong></p>
+            <p class="pl-4">
+                &darr; Metode Input Produk <br>
+                &emsp;├─ <strong>Scan Barcode (Kamera)</strong> &rarr; API products/barcode/{code} &rarr; Tambah Keranjang <br>
+                &emsp;└─ <strong>Input Manual Barcode</strong> &rarr; API products/barcode/{code} &rarr; Tambah Keranjang <br>
+                &darr; Ubah Qty / Hapus Item <br>
+                &darr; Checkout &rarr; Pilih Metode Bayar (Cash/QRIS/Debit) <br>
+                &darr; <strong>Simpan Transaksi</strong> &rarr; <strong>Cetak Struk</strong>
+            </p>
+        </div>
+
+        <!-- 10. Desain Database (ERD) -->
+        <h2 class="text-xl">10. DESAIN DATABASE (ERD)</h2>
+        <div class="section-content">
+            <h3 class="text-lg">Tabel Utama:</h3>
+            <p><code>users</code>, <code>categories</code>, <code>products</code>, <code>stock_logs</code>, <code>transactions</code>, <code>transaction_items</code>.</p>
+            <h3 class="text-lg">Relasi:</h3>
+            <ul>
+                <li><code>users</code> (1) --- (many) <code>transactions</code></li>
+                <li><code>transactions</code> (1) --- (many) <code>transaction_items</code></li>
+                <li><code>products</code> (1) --- (many) <code>transaction_items</code></li>
+                <li><code>categories</code> (1) --- (many) <code>products</code></li>
+            </ul>
+            
+        </div>
+
+        <!-- 11. Daftar API Endpoint (Final) -->
+        <h2 class="text-xl">11. DAFTAR API ENDPOINT (FINAL)</h2>
+        <div class="section-content">
+            <pre style="background: #f0e6d6; padding: 15px; border: 1px dashed #795548; font-family: monospace; overflow-x: auto;">
+<strong>Auth</strong>
+POST /api/login
+POST /api/logout
+
+<strong>Products</strong>
+GET    /api/products
+POST   /api/products
+GET    /api/products/{id}
+PUT    /api/products/{id}
+DELETE /api/products/{id}
+GET    /api/products/barcode/{barcode}
+
+<strong>Categories</strong>
+GET /api/categories
+POST /api/categories
+
+<strong>Stock</strong>
+POST /api/stocks/in
+POST /api/stocks/out
+
+<strong>Transactions</strong>
+POST /api/transactions
+GET  /api/transactions
+GET  /api/transactions/{id}
+GET  /api/transactions/today
+
+<strong>Reports</strong>
+GET /api/reports/daily
+GET /api/reports/monthly
+GET /api/reports/bestseller
+            </pre>
+        </div>
+
+        <!-- 12. Arsitektur Sistem -->
+        <h2 class="text-xl">12. ARSITEKTUR SISTEM</h2>
+        <div class="section-content">
+            <ul>
+                <li><strong>Backend (Laravel):</strong> Layered Architecture (Controller &rarr; Service &rarr; Repository &rarr; Model).</li>
+                <li><strong>Frontend (Flutter):</strong> Clean Architecture, State Management: Provider/Riverpod, API client: Dio.</li>
+            </ul>
+        </div>
+
+        <!-- 13. Risiko & Solusi -->
+        <h2 class="text-xl">13. RISIKO DAN SOLUSI</h2>
+        <div class="section-content">
+            <table class="bordered-table">
+                <thead>
+                    <tr>
+                        <th>Risiko</th>
+                        <th>Solusi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kamera HP jelek</td>
+                        <td>Tambah flashlight + fallback manual</td>
+                    </tr>
+                    <tr>
+                        <td>Barcode rusak/buram</td>
+                        <td>Search nama produk / input manual</td>
+                    </tr>
+                    <tr>
+                        <td>Koneksi Internet putus</td>
+                        <td>Cache data & retry API</td>
+                    </tr>
+                    <tr>
+                        <td>Cahaya minim di toko</td>
+                        <td>Mode flash ON pada kamera</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 14. Deliverables Akhir -->
+        <h2 class="text-xl">14. HASIL AKHIR (DELIVERABLES)</h2>
+        <div class="section-content">
+            <ul>
+                <li><strong>Backend:</strong> Source code Laravel, API Documentation (Postman), Database migration + seeder, ERD final.</li>
+                <li><strong>Frontend:</strong> Flutter source code, UI lengkap POS, Barcode scanner module, Build APK.</li>
+                <li><strong>Dokumen:</strong> Final Project Brief (Dokumen ini), Flowchart sistem.</li>
+            </ul>
+        </div>
+
+        <!-- 15. Timeline (12 Hari) -->
+        <h2 class="text-xl">15. JADWAL KERJA (12 HARI)</h2>
+        <div class="section-content">
+            <table class="bordered-table">
+                <thead>
+                    <tr>
+                        <th>Hari</th>
+                        <th>Pekerjaan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Setup backend, ERD, Auth</td></tr>
+                    <tr><td>2</td><td>CRUD Produk + barcode search</td></tr>
+                    <tr><td>3</td><td>Kategori + Stok</td></tr>
+                    <tr><td>4</td><td>Endpoint Transaksi</td></tr>
+                    <tr><td>5</td><td>Laporan</td></tr>
+                    <tr><td>6</td><td>Postman Documentation</td></tr>
+                    <tr><td>7</td><td>Setup Flutter + Login</td></tr>
+                    <tr><td>8</td><td>Modul Barcode Kamera</td></tr>
+                    <tr><td>9</td><td>Modul Keranjang POS</td></tr>
+                    <tr><td>10</td><td>Checkout + Struk</td></tr>
+                    <tr><td>11</td><td>Testing APK</td></tr>
+                    <tr><td>12</td><td>Finalisasi Dokumen</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 16. Kriteria Keberhasilan -->
+        <h2 class="text-xl">16. KRITERIA KEBERHASILAN</h2>
+        <div class="section-content">
+            <ul>
+                <li>Kamera HP bisa membaca barcode real dengan cepat.</li>
+                <li>Semua transaksi tercatat & stok berkurang otomatis.</li>
+                <li>Data produk muncul seketika saat scan.</li>
+                <li>Proses checkout sukses (simpan data dan tampilkan struk).</li>
+                <li>Laporan (Harian, Bulanan, Bestseller) muncul dengan tepat.</li>
+            </ul>
+        </div>
+
+
+        <!-- Penutup Resmi -->
+        <div class="signature-block">
+            <p>Disusun di: Jakarta</p>
+            <p>Pada Tanggal: 20 November 2025</p>
+            <br>
+            <p>Yang Membuat Konsep, <br><strong>Kepala Bidang Digitalisasi Projek</strong></p>
+            <p class="mt-20">----------------------------------</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
